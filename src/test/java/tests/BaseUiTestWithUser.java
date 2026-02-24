@@ -4,7 +4,7 @@ import api.UserClient;
 import model.User;
 import org.junit.After;
 import org.junit.Before;
-
+import static org.apache.http.HttpStatus.*;
 import static org.hamcrest.CoreMatchers.is;
 
 public class BaseUiTestWithUser extends BaseUiTest {
@@ -26,7 +26,7 @@ public class BaseUiTestWithUser extends BaseUiTest {
 
         accessToken = userClient.create(user)
                 .then()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .body("success", is(true))
                 .extract()
                 .path("accessToken");
@@ -37,7 +37,7 @@ public class BaseUiTestWithUser extends BaseUiTest {
         if (accessToken != null) {
             userClient.delete(accessToken)
                     .then()
-                    .statusCode(202);
+                    .statusCode(SC_ACCEPTED);
         }
     }
 }

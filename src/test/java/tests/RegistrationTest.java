@@ -1,6 +1,7 @@
 package tests;
 
 import api.UserClient;
+import jdk.jfr.Description;
 import model.User;
 import org.junit.After;
 import org.junit.Test;
@@ -10,7 +11,7 @@ import pages.RegistrationPage;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
-
+import static org.apache.http.HttpStatus.*;
 
 public class RegistrationTest extends BaseUiTest {
     UserClient userClient = new UserClient();
@@ -22,11 +23,11 @@ public class RegistrationTest extends BaseUiTest {
         if (accessToken != null) {
             userClient.delete(accessToken)
                     .then()
-                    .statusCode(202);
+                    .statusCode(SC_ACCEPTED);
         }
     }
 
-    //Успешная регистрация пользователя
+    @Description("Успешная регистрация пользователя")
     @Test
     public void shouldRegisterSuccessfully() {
 
@@ -45,12 +46,12 @@ public class RegistrationTest extends BaseUiTest {
 
         accessToken = userClient.login(user)
                 .then()
-                .statusCode(200)
+                .statusCode(SC_OK)
                 .extract()
                 .path("accessToken");
     }
 
-    //Получение сообщения об ошибке при невалидном пароле
+    @Description("Получение сообщения об ошибке при невалидном пароле")
     @Test
     public void shouldShowErrorForShortPassword() {
 

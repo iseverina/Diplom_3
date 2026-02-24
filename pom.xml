@@ -79,7 +79,12 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- Для @Step / @Attachment -->
+        <dependency>
+            <groupId>org.apache.httpcomponents</groupId>
+            <artifactId>httpcore</artifactId>
+            <version>4.4.16</version>
+        </dependency>
+
         <dependency>
             <groupId>org.aspectj</groupId>
             <artifactId>aspectjweaver</artifactId>
@@ -111,7 +116,7 @@
                         <include>**/*Test.java</include>
                     </includes>
 
-                    <!-- ВАЖНО: подключаем Allure listener для JUnit4 через surefire -->
+
                     <properties>
                         <property>
                             <name>listener</name>
@@ -119,19 +124,19 @@
                         </property>
                     </properties>
 
-                    <!-- Куда складывать результаты -->
+
                     <systemPropertyVariables>
                         <allure.results.directory>${allure.results.directory}</allure.results.directory>
                     </systemPropertyVariables>
 
-                    <!-- Аспект для шагов/аттачей -->
+
                     <argLine>
                         -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
                     </argLine>
                 </configuration>
             </plugin>
 
-            <!-- Maven plugin для allure:serve / allure:report -->
+
             <plugin>
                 <groupId>io.qameta.allure</groupId>
                 <artifactId>allure-maven</artifactId>

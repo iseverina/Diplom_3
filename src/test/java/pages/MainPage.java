@@ -1,5 +1,6 @@
 package pages;
 
+import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 
 import org.openqa.selenium.WebDriver;
@@ -31,50 +32,50 @@ public class MainPage {
     private final By fillingsTab = By.xpath("//span[text()='Начинки']/parent::div");
 
 
-    //Клик по кнопке "Войти в аккаунт"
+    @Step("Клик по кнопке 'Войти в аккаунт'")
     public LoginPage clickLoginButton() {
         driver.findElement(loginButton).click();
         return new LoginPage(driver);
     }
 
-    //Клик по кнопке "Личный Кабинет"
+    @Step("Клик по кнопке 'Личный Кабинет'")
     public LoginPage clickPersonalAccountButton() {
         driver.findElement(personalAccountButton).click();
         return new LoginPage(driver);
     }
 
-    //Проверка наличия кнопки "Оформить заказ"
+    @Step("Проверка наличия кнопки 'Оформить заказ'")
     public boolean checkOrderButtonVisible() {
         return wait.until(ExpectedConditions.visibilityOfElementLocated(orderButton)).isDisplayed();
     }
 
-    //Клик по табу "Булки"
+    @Step("Клик по табу 'Булки'")
     public void clickBunsTab() {
         wait.until(ExpectedConditions.elementToBeClickable(bunsTab)).click();
     }
 
-    //Клик по табу "Соусы"
+    @Step("Клик по табу 'Соусы'")
     public void clickSaucesTab() {
         wait.until(ExpectedConditions.elementToBeClickable(saucesTab)).click();
     }
 
-    //Клик по табу "Начинки"
+    @Step("Клик по табу 'Начинки'")
     public void clickFillingsTab() {
         wait.until(ExpectedConditions.elementToBeClickable(fillingsTab)).click();
     }
 
-    //Проверка, что таб "Булки" стал активным
+    @Step("Проверка, что таб 'Булки' стал активным")
     public boolean isBunsTabActive() {
         return wait.until(ExpectedConditions.attributeContains(bunsTab, "class", "tab_tab_type_current"));
     }
 
-    //Проверка, что таб "Соусы" стал активным
+    @Step("Проверка, что таб 'Соусы' стал активным")
     public boolean isSaucesTabActive() {
         String classes = driver.findElement(saucesTab).getAttribute("class");
         return classes.contains("current");
     }
 
-    //Проверка, что таб "Начинки" стал активным
+    @Step("Проверка, что таб 'Начинки' стал активным")
     public boolean isFillingsTabActive() {
         String classes = driver.findElement(fillingsTab).getAttribute("class");
         return classes.contains("current");
